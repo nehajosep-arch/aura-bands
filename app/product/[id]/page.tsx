@@ -17,7 +17,7 @@ const products: Record<
   blackrosary: {
     name: "Black Rosary",
     image: "/images/blackrosary.jpg",
-    price: "₹399",
+    price: "₹349",
     description:
       "A handcrafted black bead rosary with a classic elegant finish.",
   },
@@ -25,9 +25,81 @@ const products: Record<
   set1: {
     name: "Jewellery Set",
     image: "/images/set1.jpg",
-    price: "₹999",
+    price: "₹250",
     description:
       "A beautiful handcrafted jewellery set from Aura Bands.",
+  },
+
+  set2: {
+    name: "Collection",
+    image: "/images/set2.jpg",
+    price: "₹250",
+    description:
+      "A beautiful handcrafted jewellery set from Aura Bands.",
+  },
+
+  smallflower: {
+    name: "Pastel Daisy Bracelet",
+    image: "/images/smallflower.jpg",
+    price: "₹399",
+    description:
+      "Delicate blue and lavender blossoms handcrafted for soft, elegant beauty.",
+  },
+
+  lavender: {
+    name: "Lavender Clover Charm Band",
+    image: "/images/lavender.jpg",
+    price: "₹249",
+    description:
+      "Sparkling lavender beads with a gold clover charm for lucky elegance.",
+  },
+
+  hollyberry: {
+    name: "Holly Berry Bracelet",
+    image: "/images/hollyberry.jpg",
+    price: "₹349",
+    description:
+      "Red and green crystal blossoms in gold, inspired by classic Christmas holly.",
+  },
+
+  goldenpearl: {
+    name: "Golden Pearl Wave Bracelet",
+    image: "/images/goldenpearl.jpg",
+    price: "₹299",
+    description:
+      "Luminous pearls flowing on a golden wave for timeless sophistication.",
+  },
+
+  daisy: {
+    name: " Blush Daisy Bracelet",
+    image: "/images/daisy.jpg",
+    price: "₹449",
+    description:
+      "Blush pink crystals, white daisies, and pearls handwoven in gold for delicate grace.",
+  },
+
+  crown: {
+    name: " Berry Crown Bracelet",
+    image: "/images/crown.jpg",
+    price: "₹279",
+    description:
+      "Ruby and emerald berries on a golden vine for regal festive charm for a Queen.",
+  },
+
+  christmasband: {
+    name: " Ruby Pearl Bracelet",
+    image: "/images/christmasband.jpg",
+    price: "₹299",
+    description:
+      "Radiant ruby crystals and pearls in gold for a festive, refined glow.",
+  },
+
+  pinkcombo: {
+    name: "Pink Combo Bracelet",
+    image: "/images/pinkcombo.jpg",
+    price: "₹799",
+    description:
+      "A beautiful handcrafted pink combo bracelet set with elegant beads.",
   },
 
   rosaryset: {
@@ -149,6 +221,22 @@ const products: Record<
     description:
       "A bright and elegant sunflower-inspired bracelet.",
   },
+  redwhite: {
+    name: "Rubby Pearl Cuff",
+    image: "/images/redwhite.jpg",
+    price: "₹299",
+    description:
+      "Pearls with a festive ruby twist.",
+  },
+  
+  watch: {
+    name: "Peach Blossom Bracelet",
+    image: "/images/watch.jpg",
+    price: "₹299",
+    description:
+      "Soft Blooms for your wrist.",
+  },
+
 };
 
 export default function ProductPage() {

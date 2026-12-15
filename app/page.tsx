@@ -74,14 +74,17 @@ export default function Home() {
             Shop Now
           </a>
         </div>
-
+       <Link href="/product/pinkcombo">
         <Image
           src="/images/pinkcombo.jpg"
           alt="Pink Combo Bracelet"
-          width={600}
-          height={600}
-          className="rounded-3xl shadow-lg"
+          width={1200}
+          height={1200}
+          className="w-full h-auto object-contain rounded-2xl cursor-pointer
+                    hover:scale-105 hover:shadow-2xl
+                    transition-all duration-700 ease-in-out"
         />
+       </Link> 
       </section>
 
       {/* Featured Collection */}
@@ -99,7 +102,9 @@ export default function Home() {
               alt="Black Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -110,7 +115,9 @@ export default function Home() {
               alt="Black Rosary"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -121,7 +128,9 @@ export default function Home() {
               alt="Blue Chain"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                        transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -132,7 +141,9 @@ export default function Home() {
               alt="Coffee Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                        hover:scale-105 hover:shadow-2xl
+                        transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -143,7 +154,9 @@ export default function Home() {
               alt="Jewellery Collection"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -154,7 +167,9 @@ export default function Home() {
               alt="Couple Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -165,7 +180,10 @@ export default function Home() {
               alt="Crystal Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+        
             />
           </Link>
 
@@ -176,7 +194,10 @@ export default function Home() {
               alt="Designer Cuff"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+                        
             />
           </Link>
 
@@ -187,7 +208,9 @@ export default function Home() {
               alt="Gold Spacer Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -198,7 +221,9 @@ export default function Home() {
               alt="Green Gold Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -209,7 +234,9 @@ export default function Home() {
               alt="Green Pearl Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                        hover:scale-105 hover:shadow-2xl
+                        transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -220,7 +247,9 @@ export default function Home() {
               alt="Onam Pearl Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -231,7 +260,9 @@ export default function Home() {
               alt="Pearl Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                        hover:scale-105 hover:shadow-2xl
+                        transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -242,7 +273,9 @@ export default function Home() {
               alt="Red Gold Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -253,7 +286,9 @@ export default function Home() {
               alt="Rosary Set"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -264,7 +299,9 @@ export default function Home() {
               alt="Jewellery Set"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
@@ -275,7 +312,129 @@ export default function Home() {
               alt="Sunflower Bracelet"
               width={300}
               height={300}
-              className="w-full h-72 object-cover rounded-2xl cursor-pointer hover:scale-105 transition"
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* redwhite */}
+          <Link href="/product/redwhite">
+            <Image
+              src="/images/redwhite.jpg"
+              alt="Red White Cuff"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* watch */}
+          <Link href="/product/watch">
+            <Image
+              src="/images/watch.jpg"
+              alt="Peach Blossom Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* smallflower */}
+          <Link href="/product/smallflower">
+            <Image
+              src="/images/smallflower.jpg"
+              alt="Pastel Daisy Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* set2 */}
+          <Link href="/product/set2">
+            <Image
+              src="/images/set2.jpg"
+              alt="Jewellery Set"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* lavender */}
+          <Link href="/product/lavender">
+            <Image
+              src="/images/lavender.jpg"
+              alt="Lavender Clover Charm Band"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* hollyberry */}
+          <Link href="/product/hollyberry">
+            <Image
+              src="/images/hollyberry.jpg"
+              alt="Holy Berry Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* goldenpearl */}
+          <Link href="/product/goldenpearl">
+            <Image
+              src="/images/goldenpearl.jpg"
+              alt="Golden Pearl Wave Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* daisy */}
+          <Link href="/product/daisy">
+            <Image
+              src="/images/daisy.jpg"
+              alt="Blush Daisy Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* crown */}
+          <Link href="/product/crown">
+            <Image
+              src="/images/crown.jpg"
+              alt="Berry Crown Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
+            />
+          </Link>
+          {/* christmasband */}
+          <Link href="/product/christmasband">
+            <Image
+              src="/images/christmasband.jpg"
+              alt="Ruby Pearl Bracelet"
+              width={300}
+              height={300}
+              className="w-full h-64 object-cover rounded-2xl cursor-pointer
+                         hover:scale-105 hover:shadow-2xl
+                         transition-all duration-700 ease-in-out"
             />
           </Link>
 
