@@ -107,7 +107,7 @@ const products: Record<
     image: "/images/rosaryset.jpg",
     price: "₹0",
     description:
-      "Choose from four beautiful rosaries. Each rosary is priced individually at ₹349.",
+      "Choose from four beautiful rosaries. Each rosary is priced individually at ₹299.",
   },
 
   bluechain: {
@@ -254,7 +254,7 @@ export default function ProductPage() {
     darkBlue: 0,
   });
 
-  const rosaryPrice = 349;
+  const rosaryPrice = 299;
 
   const rosaryTotal =
     (rosaryQuantities.blue +
@@ -386,7 +386,7 @@ export default function ProductPage() {
               </h2>
 
               <p className="text-sm text-gray-600 mb-4">
-                Each rosary: ₹349
+                Each rosary: ₹299
               </p>
 
               <div className="space-y-3">
