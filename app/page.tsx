@@ -1,163 +1,332 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+
 import { products, featuredProductIds } from "./products";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  // Subtle editorial parallax
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -55]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
 
   const featuredProducts = featuredProductIds
     .map((id) => products.find((product) => product.id === id))
     .filter((product) => product !== undefined);
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#F8F5EF]">
+    <main className="bg-[#F8F5EF] text-[#44343B] overflow-x-hidden">
 
-      {/* NAVBAR */}
-      <nav className="flex items-center justify-between px-4 py-4 relative">
-        <Link href="/">
-          <Image
-            src="/images/logo.png"
-            alt="Aura Bands Logo"
-            width={120}
-            height={70}
-          />
-        </Link>
+      {/* NAVIGATION */}
+      <header className="relative z-50 bg-[#F8F5EF]">
+        <nav className="max-w-[1500px] mx-auto px-5 md:px-12 h-20 flex items-center justify-between">
 
-        <div className="hidden md:flex gap-6 text-[#6B4C57] font-medium items-center">
-          <Link href="/">Home</Link>
-          <Link href="/shop">Shop</Link>
-          <a href="#contact">Contact</a>
-          <Link
-            href="/cart"
-            className="bg-[#D9B24C] px-4 py-2 rounded-full"
-          >
-            🛒 Cart
-          </Link>
-        </div>
+          <Link href="/" className="shrink-0">
+            <Image
+              src="/images/logo.png"
+              alt="Aura Bands"
+              width={220}
+              height={110}
+              priority
+              className="h-20 md:h-24 w-auto object-contain"
+           />
+         </Link>
 
-        <button
-          className="md:hidden text-3xl text-[#6B4C57]"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          ☰
-        </button>
-
-        {menuOpen && (
-          <div className="absolute top-20 left-0 w-full bg-[#F8F5EF] shadow-lg rounded-xl p-4 md:hidden z-50">
-            <div className="flex flex-col gap-4 text-[#6B4C57] font-medium">
-              <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
-              <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
-              <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-              <Link href="/cart" onClick={() => setMenuOpen(false)}>🛒 Cart</Link>
-            </div>
+          <div className="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-[0.2em] text-[#6B4C57]">
+            <Link href="/" className="hover:text-[#B18A63] transition-colors">
+              Home
+            </Link>
+            <Link href="/shop" className="hover:text-[#B18A63] transition-colors">
+              Shop
+            </Link>
+            <a href="#contact" className="hover:text-[#B18A63] transition-colors">
+              Contact
+            </a>
           </div>
-        )}
-      </nav>
 
-      {/* HERO */}
-      <section className="grid md:grid-cols-2 gap-10 px-8 py-12 items-center">
-        <div>
-          <p className="text-[#C08ACD] uppercase tracking-[4px] text-sm">
-            Handmade Jewellery
-          </p>
+          <div className="hidden md:block">
+            <Link
+              href="/cart"
+              className="text-[11px] uppercase tracking-[0.18em] border-b border-[#6B4C57] pb-1 hover:text-[#B18A63] hover:border-[#B18A63] transition"
+            >
+              Shopping Bag
+            </Link>
+          </div>
 
-          <h1 className="text-5xl font-bold text-[#6B4C90] mt-3">
-            Wear Your Aura
-          </h1>
-
-          <p className="mt-5 text-gray-600">
-            Premium handcrafted glass bead bracelets for every style.
-          </p>
-
-          <Link
-            href="/shop"
-            className="inline-block mt-8 bg-[#D9B24C] px-7 py-3 rounded-full font-semibold"
+          <button
+            className="md:hidden text-2xl text-[#6B4C57]"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
           >
-            Shop Now
-          </Link>
-        </div>
+            {menuOpen ? "×" : "☰"}
+          </button>
+        </nav>
 
-        <Link href="/product/pinkcombo">
-          <Image
-            src="/images/pinkcombo.jpg"
-            alt="Pink Combo Bracelet"
-            width={1200}
-            height={1200}
-            className="w-full h-auto object-contain rounded-2xl cursor-pointer hover:scale-105 hover:shadow-2xl transition-all duration-700"
-          />
-        </Link>
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden overflow-hidden bg-[#F8F5EF] border-t border-[#E8DED3]"
+            >
+              <div className="flex flex-col px-7 py-6 gap-6 text-xs uppercase tracking-[0.2em] text-[#6B4C57]">
+                <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
+                <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
+                <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+                <Link href="/cart" onClick={() => setMenuOpen(false)}>Shopping Bag</Link>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+     {/* EDITORIAL HERO */}
+<section
+  ref={heroRef}
+  className="relative bg-[#F8F5EF] overflow-hidden"
+>
+  <div className="max-w-[1500px] mx-auto min-h-[720px] px-6 md:px-12 py-12 md:py-16 grid md:grid-cols-2 gap-10 items-center">
+
+    {/* LEFT: EDITORIAL TEXT */}
+    <motion.div
+      style={{ y: textY, opacity: textOpacity }}
+      className="relative z-10 order-2 md:order-1 text-center md:text-left md:pl-6"
+    >
+      <p className="text-[10px] uppercase tracking-[0.4em] text-[#A27C75]">
+        The Art of Everyday Elegance
+      </p>
+
+      <h1 className="font-serif text-6xl sm:text-7xl lg:text-[105px] leading-[0.95] tracking-[-0.055em] text-[#634957] mt-8">
+        Wear Your
+        <br />
+        Aura<span className="text-[#B99A73]">.</span>
+      </h1>
+
+      <div className="h-px w-16 bg-[#B99A73] my-8 mx-auto md:mx-0" />
+
+      <p className="max-w-sm mx-auto md:mx-0 text-sm md:text-base leading-8 text-[#76686A]">
+        Thoughtfully handcrafted glass bead bracelets.
+        Little details that make every day feel special.
+      </p>
+
+      <Link
+        href="/shop"
+        className="inline-flex items-center gap-6 mt-10 px-9 py-4 bg-[#6B4C57] text-white text-[10px] uppercase tracking-[0.22em] hover:bg-[#49343D] transition duration-500"
+      >
+        Explore the Collection
+        <span className="text-base">→</span>
+      </Link>
+
+      <p className="mt-12 text-[9px] uppercase tracking-[0.3em] text-[#A9958C]">
+        Handcrafted · Thoughtfully Designed
+      </p>
+    </motion.div>
+
+    {/* RIGHT: PRODUCT PHOTOGRAPH */}
+    <motion.div
+      style={{ y: imageY, scale: imageScale }}
+      initial={{ opacity: 0, y: 25 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1.2 }}
+      className="relative order-1 md:order-2"
+    >
+      <Link href="/product/pinkcombo" className="block">
+        <div className="relative bg-[#EFE5DF] p-3 md:p-5">
+          <div className="overflow-hidden bg-[#F4ECE7]">
+            <Image
+              src="/images/pinkcombo.jpg"
+              alt="Aura Bands Pink Combo Bracelet"
+              width={1200}
+              height={1200}
+              priority
+              className="w-full h-[350px] sm:h-[470px] md:h-[570px] lg:h-[620px] object-contain transition-transform duration-1000 hover:scale-105"
+            />
+          </div>
+
+          <p className="absolute bottom-7 right-7 text-[9px] uppercase tracking-[0.25em] text-[#6B4C57]">
+            Aura Bands
+          </p>
+        </div>
+      </Link>
+
+      <p className="text-right text-[9px] uppercase tracking-[0.25em] text-[#A9958C] mt-4">
+        Discover your everyday favourite
+      </p>
+    </motion.div>
+
+  </div>
+</section>
+
+      {/* EDITORIAL BRAND STRIP */}
+      <section className="border-y border-[#E5DAD0] py-7 md:py-9">
+        <p className="text-center text-[9px] md:text-[11px] uppercase tracking-[0.35em] text-[#947C7D]">
+          A Little Detail. A Lasting Impression.
+        </p>
       </section>
 
       {/* FEATURED COLLECTION */}
-      <section className="px-6 md:px-8 pb-16">
-        <h2 className="text-3xl font-bold text-center text-[#6B4C90] mb-3">
-          Featured Collection
-        </h2>
+      <section className="max-w-[1500px] mx-auto px-5 md:px-12 py-20 md:py-28">
 
-        <p className="text-center text-gray-500 mb-8">
-          Handpicked favourites from Aura Bands
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12 md:mb-16"
+        >
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#A27C75] mb-4">
+              Curated For You
+            </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-          {featuredProducts.map((product) => (
-            <Link
-              href={`/product/${product.id}`}
+            <h2 className="font-serif text-4xl md:text-6xl text-[#634957] tracking-tight">
+              Featured Collection
+            </h2>
+          </div>
+
+          <p className="text-sm leading-7 text-[#837477] max-w-xs">
+            Handpicked favourites, made to bring a little beauty
+            to your everyday moments.
+          </p>
+        </motion.div>
+
+        {/* PRODUCT GRID */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-8 gap-y-12 md:gap-y-16">
+
+          {featuredProducts.map((product, index) => (
+            <motion.div
               key={product.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.8,
+                delay: (index % 4) * 0.1,
+                ease: "easeOut",
+              }}
               className="group"
             >
-              <div className="bg-white rounded-2xl overflow-hidden shadow-sm">
-                <Image
-                  src={`/images/${product.image}`}
-                  alt={product.name}
-                  width={500}
-                  height={500}
-                  className="w-full h-48 md:h-64 object-contain p-2 group-hover:scale-105 transition-all duration-500"
-                />
-              </div>
+              <Link href={`/product/${product.id}`} className="block">
 
-              <h3 className="text-center mt-3 text-[#6B4C57] font-medium">
-                {product.name}
-              </h3>
-            </Link>
+                <div className="relative overflow-hidden bg-[#EFE8E1]">
+                  <Image
+                    src={`/images/${product.image}`}
+                    alt={product.name}
+                    width={600}
+                    height={600}
+                    className="w-full h-48 sm:h-64 md:h-[330px] object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+
+                  <span className="absolute bottom-3 right-3 text-[9px] uppercase tracking-widest text-[#947C7D] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    View
+                  </span>
+                </div>
+
+                <div className="pt-4">
+                  <h3 className="font-serif text-base md:text-xl text-[#634957] group-hover:text-[#A27C75] transition-colors duration-300">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#A9958C]">
+                    Aura Bands
+                  </p>
+                </div>
+
+              </Link>
+            </motion.div>
           ))}
+
         </div>
 
-        <div className="text-center mt-10">
+        {/* VIEW ALL */}
+        <div className="text-center mt-16 md:mt-20">
           <Link
             href="/shop"
-            className="inline-block bg-[#6B4C57] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#543844] transition"
+            className="inline-flex items-center gap-5 border-b border-[#6B4C57] pb-3 text-[10px] uppercase tracking-[0.25em] text-[#6B4C57] hover:text-[#B18A63] hover:border-[#B18A63] transition-colors duration-300"
           >
-            Explore All Products →
+            Explore All Pieces
+            <span className="text-base">→</span>
           </Link>
         </div>
+
       </section>
 
-      {/* CONTACT */}
+      {/* CONTACT / BRAND CLOSING */}
       <section
         id="contact"
-        className="bg-[#6B4C57] text-white px-8 py-12 text-center"
+        className="bg-[#EDE5DE] px-6 py-20 md:py-28 text-center"
       >
-        <h2 className="text-3xl font-bold">
-          Contact Aura Bands
-        </h2>
-
-        <p className="mt-4">
-          Have a question or want to place an order?
-        </p>
-
-        <a
-          href="https://wa.me/917736237008"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block mt-6 bg-[#D9B24C] text-black px-8 py-3 rounded-full font-semibold"
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
         >
-          Chat on WhatsApp
-        </a>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-[#A27C75]">
+            A Note From Aura Bands
+          </p>
+
+          <h2 className="font-serif text-4xl md:text-6xl text-[#634957] mt-6">
+            Your Style. Your Story.
+          </h2>
+
+          <p className="text-sm leading-8 text-[#76686A] max-w-md mx-auto mt-5">
+            Looking for something special?
+            We'd love to help you find your next favourite piece.
+          </p>
+
+          <a
+            href="https://wa.me/917736237008"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-9 bg-[#6B4C57] text-white px-9 py-4 text-[10px] uppercase tracking-[0.22em] hover:bg-[#49343D] transition-colors duration-500"
+          >
+            Connect With Us
+          </a>
+        </motion.div>
       </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[#F8F5EF] px-6 py-8">
+        <div className="max-w-[1500px] mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+
+          <p className="font-serif text-2xl tracking-wide text-[#634957]">
+            Aura Bands
+          </p>
+
+          <p className="text-[9px] uppercase tracking-[0.2em] text-[#9A8988]">
+            Handcrafted with care.
+          </p>
+
+          <div className="flex gap-6 text-[9px] uppercase tracking-[0.18em] text-[#6B4C57]">
+            <Link href="/shop">Shop</Link>
+            <Link href="/cart">Shopping Bag</Link>
+            <a href="#contact">Contact</a>
+          </div>
+
+        </div>
+
+        <p className="text-center text-[9px] text-[#A9958C] mt-8">
+          © {new Date().getFullYear()} Aura Bands. All rights reserved.
+        </p>
+      </footer>
 
     </main>
   );
