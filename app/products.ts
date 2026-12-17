@@ -15,6 +15,7 @@ export const products = [
   { id: "black", name: "Black Bracelet", image: "black.jpg", category: "Beaded Bracelets" },
   { id: "bluechain", name: "Blue Chain", image: "bluechain.jpg", category: "Beaded Bracelets" },
   { id: "coffee", name: "Coffee Bracelet", image: "coffee.jpg", category: "Beaded Bracelets" },
+  { id: "pearl", name: "Pearl Bracelet", image: "pearl.jpg", category: "Beaded Bracelets" },
   { id: "crystal", name: "Crystal Bracelet", image: "crystal.jpg", category: "Beaded Bracelets" },
   { id: "daisy", name: "Blush Daisy", image: "daisy.jpg", category: "Beaded Bracelets" },
   { id: "greenpearl", name: "Green Pearl", image: "greenpearl.jpg", category: "Beaded Bracelets" },
@@ -34,7 +35,7 @@ export const products = [
   { id: "hollyberry", name: "Holly Berry Bracelet", image: "hollyberry.jpg", category: "Premium & Seasonal" },
   { id: "onampearl", name: "Onam Pearl", image: "onampearl.jpg", category: "Preimum & Seasonal" },
   { id: "cuff", name: "Designer Cuff", image: "cuff.jpg", category: "Preimum & Seasonal" },
-  { id: "pearl", name: "Pearl Bracelet", image: "pearl.jpg", category: "Preimum & Seasonal" },
+  
 ];
 
 export const featuredProductIds = [
@@ -48,7 +49,8 @@ export const featuredProductIds = [
   "crystal",
   "cuff",
   "gold",
-  "watch"
+  "watch",
+  "pearl"
 ];
 
 export const categories = [
