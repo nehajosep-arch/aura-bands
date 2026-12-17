@@ -10,7 +10,7 @@ export default function ShopPage() {
       <nav className="flex items-center justify-between px-4 py-4">
         <Link href="/">
           <Image
-            src="/images/logo.png"
+            src="/images/Logo.jpg"
             alt="Aura Bands Logo"
             width={120}
             height={70}

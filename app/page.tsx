@@ -40,7 +40,7 @@ export default function Home() {
 
           <Link href="/" className="shrink-0">
             <Image
-              src="/images/logo.png"
+              src="/images/Logo.jpg"
               alt="Aura Bands"
               width={220}
               height={110}
